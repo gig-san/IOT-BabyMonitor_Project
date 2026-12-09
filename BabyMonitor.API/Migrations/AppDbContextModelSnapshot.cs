@@ -41,10 +41,14 @@ namespace BabyMonitor.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Type")
-                        .IsUnique();
+                    b.HasIndex("Type");
 
-                    b.ToTable("Actuators");
+                    b.ToTable("Actuators", t =>
+                        {
+                            t.HasCheckConstraint("CK_Actuator_Name", "length(trim(Name)) > 0");
+
+                            t.HasCheckConstraint("CK_Actuator_Type", "Type IN (0, 1, 2)");
+                        });
 
                     b.HasData(
                         new
@@ -100,7 +104,10 @@ namespace BabyMonitor.API.Migrations
 
                     b.HasIndex("SensorId");
 
-                    b.ToTable("AutomationRules");
+                    b.ToTable("AutomationRules", t =>
+                        {
+                            t.HasCheckConstraint("CK_AutomationRule_ComparisonType", "ComparisonType IN (0, 1)");
+                        });
                 });
 
             modelBuilder.Entity("BabyMonitor.API.Entities.DeviceCommand", b =>
@@ -133,7 +140,12 @@ namespace BabyMonitor.API.Migrations
 
                     b.HasIndex("Status", "CreatedAt");
 
-                    b.ToTable("DeviceCommands");
+                    b.ToTable("DeviceCommands", t =>
+                        {
+                            t.HasCheckConstraint("CK_DeviceCommand_Source", "Source IN (0, 1)");
+
+                            t.HasCheckConstraint("CK_DeviceCommand_Status", "Status IN (0, 1, 2, 3)");
+                        });
                 });
 
             modelBuilder.Entity("BabyMonitor.API.Entities.MonitorSettings", b =>
@@ -153,7 +165,10 @@ namespace BabyMonitor.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("MonitorSettings");
+                    b.ToTable("MonitorSettings", t =>
+                        {
+                            t.HasCheckConstraint("CK_MonitorSettings_ReadingInterval", "ReadingIntervalSeconds > 0");
+                        });
 
                     b.HasData(
                         new
@@ -197,7 +212,14 @@ namespace BabyMonitor.API.Migrations
 
                     b.HasIndex("SensorReadingId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", t =>
+                        {
+                            t.HasCheckConstraint("CK_Notification_Message", "length(trim(Message)) > 0");
+
+                            t.HasCheckConstraint("CK_Notification_Severity", "Severity IN (0, 1)");
+
+                            t.HasCheckConstraint("CK_Notification_Title", "length(trim(Title)) > 0");
+                        });
                 });
 
             modelBuilder.Entity("BabyMonitor.API.Entities.Sensor", b =>
@@ -225,7 +247,14 @@ namespace BabyMonitor.API.Migrations
                     b.HasIndex("Type")
                         .IsUnique();
 
-                    b.ToTable("Sensors");
+                    b.ToTable("Sensors", t =>
+                        {
+                            t.HasCheckConstraint("CK_Sensor_Name", "length(trim(Name)) > 0");
+
+                            t.HasCheckConstraint("CK_Sensor_Type", "Type IN (0, 1, 2, 3)");
+
+                            t.HasCheckConstraint("CK_Sensor_Unit", "length(trim(Unit)) > 0");
+                        });
 
                     b.HasData(
                         new

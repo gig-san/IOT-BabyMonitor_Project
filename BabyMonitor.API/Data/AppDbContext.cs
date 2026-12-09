@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BabyMonitor.API.Data;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
 {
     public DbSet<Sensor> Sensors => Set<Sensor>();
     public DbSet<SensorReading> SensorReadings => Set<SensorReading>();
@@ -38,7 +38,72 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<DeviceCommand>().HasIndex(x => new { x.Status, x.CreatedAt });
         modelBuilder.Entity<Notification>().HasIndex(x => x.CreatedAt);
         modelBuilder.Entity<Sensor>().HasIndex(x => x.Type).IsUnique();
-        modelBuilder.Entity<Actuator>().HasIndex(x => x.Type).IsUnique();
+        modelBuilder.Entity<Actuator>().HasIndex(x => x.Type);
+        modelBuilder.Entity<MonitorSettings>().ToTable(t => t.HasCheckConstraint(
+        "CK_MonitorSettings_ReadingInterval",
+        "ReadingIntervalSeconds > 0"));
+        modelBuilder.Entity<Sensor>()
+    .ToTable(t =>
+    {
+        t.HasCheckConstraint(
+            "CK_Sensor_Name",
+            "length(trim(Name)) > 0");
+
+        t.HasCheckConstraint(
+            "CK_Sensor_Unit",
+            "length(trim(Unit)) > 0");
+
+        t.HasCheckConstraint(
+            "CK_Sensor_Type",
+            "Type IN (0, 1, 2, 3)");
+    });
+
+        modelBuilder.Entity<Actuator>()
+            .ToTable(t =>
+            {
+                t.HasCheckConstraint(
+                    "CK_Actuator_Name",
+                    "length(trim(Name)) > 0");
+
+                t.HasCheckConstraint(
+                    "CK_Actuator_Type",
+                    "Type IN (0, 1, 2)");
+            });
+
+        modelBuilder.Entity<DeviceCommand>()
+            .ToTable(t =>
+            {
+                t.HasCheckConstraint(
+                    "CK_DeviceCommand_Status",
+                    "Status IN (0, 1, 2, 3)");
+
+                t.HasCheckConstraint(
+                    "CK_DeviceCommand_Source",
+                    "Source IN (0, 1)");
+            });
+
+        modelBuilder.Entity<Notification>()
+            .ToTable(t =>
+            {
+                t.HasCheckConstraint(
+                    "CK_Notification_Title",
+                    "length(trim(Title)) > 0");
+
+                t.HasCheckConstraint(
+                    "CK_Notification_Message",
+                    "length(trim(Message)) > 0");
+
+                t.HasCheckConstraint(
+                    "CK_Notification_Severity",
+                    "Severity IN (0, 1)");
+            });
+
+        modelBuilder.Entity<AutomationRule>()
+            .ToTable(t => t.HasCheckConstraint(
+                "CK_AutomationRule_ComparisonType",
+                "ComparisonType IN (0, 1)"));
+
+
 
         // Seed: katalog komponenti, ne stvarna mjerenja.
         modelBuilder.Entity<Sensor>().HasData(

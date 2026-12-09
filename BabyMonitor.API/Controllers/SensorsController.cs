@@ -1,21 +1,27 @@
-using BabyMonitor.API.Data;
-using BabyMonitor.API.DTOs;
+using BabyMonitor.API.Features.Sensors.Commands.Update;
+using BabyMonitor.API.Features.Sensors.Query.List;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace BabyMonitor.API.Controllers;
 
 [ApiController]
 [Route("api/sensors")]
-public class SensorsController(AppDbContext db) : ControllerBase
+public class SensorsController(ISender sender) : ControllerBase
 {
-    // Prvi test: čitanje početnih senzora iz SQLite baze.
+    
     [HttpGet]
-    public async Task<ActionResult<List<SensorDto>>> GetAll(CancellationToken ct)
+    public async Task<ActionResult<List<ListSensorDto>>> GetAll(CancellationToken ct)
     {
-        var sensors = await db.Sensors.AsNoTracking().OrderBy(x => x.Id)
-            .Select(x => new SensorDto(x.Id, x.Name, x.Type, x.Unit, x.IsEnabled))
-            .ToListAsync(ct);
-        return Ok(sensors);
+        var result = await sender.Send(new ListSensorQuery(), ct);
+        return Ok(result);
+    }
+
+    [HttpPut("{id}/availability")]
+    public async Task<IActionResult> UpdateAvailability(int id, UpdateSensorCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
+        return NoContent();
     }
 }

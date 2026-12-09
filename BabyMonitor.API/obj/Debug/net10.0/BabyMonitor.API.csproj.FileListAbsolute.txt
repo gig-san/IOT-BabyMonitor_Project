@@ -146,7 +146,6 @@ C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\n
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\scopedcss\bundle\BabyMonitor.API.styles.css
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\compressed\hczotz0vmh-{0}-cfll31pbtj-cfll31pbtj.gz
-C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\compressed\r1mlbwmkl6-{0}-9tk3oizvh6-9tk3oizvh6.gz
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\compressed\vm2zzwq04x-{0}-u229fabo0l-u229fabo0l.gz
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\compressed\y7sd1y4s8c-{0}-jwncz453iq-jwncz453iq.gz
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\staticwebassets.build.json
@@ -161,3 +160,8 @@ C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\n
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\BabyMonitor.API.pdb
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\BabyMonitor.API.genruntimeconfig.cache
 C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\ref\BabyMonitor.API.dll
+C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\bin\Debug\net10.0\MediatR.dll
+C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\bin\Debug\net10.0\MediatR.Contracts.dll
+C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\bin\Debug\net10.0\FluentValidation.dll
+C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll
+C:\Mac\Home\Documents\5. IOT\IOT-BabyMonitor_Project\BabyMonitor.API\obj\Debug\net10.0\compressed\r1mlbwmkl6-{0}-0k8tm2dc8q-0k8tm2dc8q.gz

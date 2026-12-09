@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BabyMonitor.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+795e1f774662294f0c48fedc4093d5b262247cfc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5171b460a1c52970d8693c1c69062b14dca0f1f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("BabyMonitor.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BabyMonitor.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
