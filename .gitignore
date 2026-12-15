@@ -18,3 +18,12 @@ obj/
 node_modules/
 dist/
 .angular/
+
+# Arduino
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.ino.cpp
+secrets.h
