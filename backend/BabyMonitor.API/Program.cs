@@ -13,6 +13,12 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddAuthentication("Bearer")
+    .AddBearerToken("Bearer");
+
+builder.Services.AddAuthorization();
+builder.Services.AddHealthChecks();
+
 var connectionString = builder.Configuration.GetConnectionString("Main")
     ?? throw new InvalidOperationException("Nedostaje connection string Main.");
 
@@ -38,13 +44,41 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+if (app.Configuration.GetValue<bool>("Database:MigrateOnly"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var db = scope.ServiceProvider
+        .GetRequiredService<AppDbContext>();
+
+    await db.Database.MigrateAsync();
+
+    var migrations = await db.Database.GetAppliedMigrationsAsync();
+
+    Console.WriteLine($"Broj primijenjenih migracija: {migrations.Count()}");
+
+    return;
+}
+
 app.UseExceptionHandler();
+app.UseExceptionHandler();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapHealthChecks("/health").AllowAnonymous();
 
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    app.MapControllers();
+}
+else
+{
+    app.MapControllers().RequireAuthorization();
 }
 
-app.MapControllers();
 app.Run();

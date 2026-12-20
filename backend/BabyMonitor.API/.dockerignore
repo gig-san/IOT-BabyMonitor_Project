@@ -1,0 +1,40 @@
+# Visual Studio
+**/bin
+**/obj
+**/publish
+**/.vs
+**/*.user
+**/*.suo
+
+# Git
+**/.git
+
+# macOS
+**/.DS_Store
+
+# SQLite
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+**/*.sqlite
+**/*.sqlite3
+
+# Lokalne konfiguracije
+**/Properties/launchSettings.json
+**/Properties/PublishProfiles
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Tajni podaci
+**/.env
+**/.env.*
+**/secrets.h
+**/secrets.json
+**/*.pem
+**/*.pfx
+**/*.key
+
+# Docker
+Dockerfile
+.dockerignore
