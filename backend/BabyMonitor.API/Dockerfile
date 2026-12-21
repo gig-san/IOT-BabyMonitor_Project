@@ -12,6 +12,9 @@ RUN dotnet publish BabyMonitor.API.csproj -c Release --no-restore -o /out -p:Use
 
 # U završnoj slici pokrećemo samo objavljeni API.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends sqlite3 && \
+    rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /out/ ./
 
