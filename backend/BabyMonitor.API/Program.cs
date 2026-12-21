@@ -62,18 +62,21 @@ if (app.Configuration.GetValue<bool>("Database:MigrateOnly"))
 }
 
 app.UseExceptionHandler();
-app.UseExceptionHandler();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapHealthChecks("/health").AllowAnonymous();
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() ||
+    app.Configuration.GetValue<bool>("EnableSwagger"))
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
 
+if (app.Environment.IsDevelopment())
+{
     app.MapControllers();
 }
 else
