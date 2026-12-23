@@ -1,0 +1,183 @@
+<section class="hero">
+  <div>
+    <h1>Dječija soba</h1>
+    <div class="row">
+      {{ dateText(room.checked, false) }} · {{ clock(room.checked) }}
+      @if (!session.demo) {
+        <button
+          class="square"
+          aria-label="Osvježi podatke"
+          title="Osvježi podatke"
+          (click)="refresh()"
+          [disabled]="room.busy || commandBusy"
+        >
+          <i class="icon RefreshCw"></i>
+        </button>
+      }
+    </div>
+  </div>
+  <img src="san.svg" alt="" />
+</section>
+
+@if (room.error) {
+  <p class="error" role="alert">{{ room.error }}</p>
+}
+<div class="grid" aria-live="polite">
+  <div class="panel status temp">
+    <span class="tile"><i class="icon Thermometer"></i></span>
+    <div>
+      <h2>Temperatura</h2>
+      <div class="big" [class.uncertain]="room.temperature === 'Bez očitanja'">
+        {{ room.temperature }}
+      </div>
+    </div>
+  </div>
+  <div class="panel status sound" [class.warn]="room.promptAt !== null">
+    <span class="tile"><i class="icon AudioLines"></i></span>
+    <div>
+      <h2>Zvuk</h2>
+      <div class="big" [class.uncertain]="room.mode === 'missing'">{{ room.sound }}</div>
+    </div>
+  </div>
+  <div class="panel status light">
+    <span class="tile"><i class="icon Sun"></i></span>
+    <div>
+      <h2>Svjetlost</h2>
+      <div class="big" [class.uncertain]="room.light === 'Bez očitanja'">{{ room.light }}</div>
+    </div>
+  </div>
+</div>
+
+@if (session.demo) {
+  <div class="sim">
+    <div class="row">
+      <strong>Isprobaj zvuk</strong>
+      <div class="opts" role="group" aria-label="Simuliraj zvuk">
+        @for (example of cases; track example.mode) {
+          <button (click)="room.simulate(example.mode)" [attr.aria-pressed]="room.mode === example.mode">
+            {{ example.name }}
+          </button>
+        }
+      </div>
+    </div>
+    <label
+      >Isprobaj svjetlost
+      <select #level [value]="room.light" (change)="room.light = level.value">
+        @for (label of lightLabels; track label) {
+          <option [value]="label" [selected]="room.light === label">{{ label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+} @else {
+  <p class="sensorInfo">
+    Procjena zvuka i svjetlosti koristi probne pragove. Upozorenja rade dok je aplikacija otvorena i
+    vidljiva.
+  </p>
+}
+
+<div role="status">
+  @if (log.active; as active) {
+    <div class="attention confirmed">
+      <div>
+        <h2>Beba je budna</h2>
+        <p>Buđenje je zabilježeno u {{ clock(active.start) }}.</p>
+      </div>
+      <button class="btn primary" (click)="room.sleep()">Beba je zaspala</button>
+    </div>
+  } @else if (room.promptAt !== null) {
+    <div class="attention">
+      <div>
+        <h2>Beba se možda probudila</h2>
+        <p>Zvuk je trajao ili se ponavljao. Provjeri bebu prije potvrde.</p>
+      </div>
+      <div class="alertButtons">
+        <button class="btn" (click)="room.dismiss()">Nije buđenje</button>
+        <button class="btn primary" (click)="room.confirm()">Beba je budna</button>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="bottom">
+  <section class="panel pad">
+    <div class="between">
+      <h2>Historija buđenja</h2>
+      <a class="link" routerLink="/budjenja">Vidi sve <i class="icon ArrowRight"></i></a>
+    </div>
+    <p class="sub">
+      {{ log.count24 }} {{ log.count24 === 1 ? 'buđenje' : 'buđenja' }} u posljednja 24 sata
+    </p>
+    @if (log.warning) {
+      <p class="error">{{ log.warning }}</p>
+    }
+    <app-wake-list [records]="log.records.slice(0, 3)" />
+    @if (!session.demo) {
+      <p class="sensorInfo">Potvrđena buđenja čuvaju se samo u ovom pregledniku.</p>
+    }
+  </section>
+  <section class="panel pad controls">
+    <h2>Uređaji</h2>
+    @if (!session.demo) {
+      <p class="sub">Stanje prema posljednjoj potvrdi.</p>
+    }
+    @for (d of devices; track d.id) {
+      @let wait = waiting(d);
+      <div class="between device">
+        <div class="row">
+          <span class="tile" [class.on]="d.isOn && d.isEnabled"
+            ><i [class]="'icon ' + deviceIcon[d.type]"></i
+          ></span>
+          <div>
+            <strong>{{ d.name || 'Uređaj ' + d.id }}</strong>
+            <small>{{
+              !d.isEnabled
+                ? 'Nedostupno'
+                : wait
+                  ? wait.desiredState
+                    ? 'Čeka uključenje'
+                    : 'Čeka isključenje'
+                  : d.isOn === null
+                    ? 'Nepoznato stanje'
+                    : d.isOn
+                      ? 'Uključeno'
+                      : 'Isključeno'
+            }}</small>
+          </div>
+        </div>
+        @if (d.isOn === null && d.isEnabled && !wait) {
+          <div class="row unknown">
+            @for (on of [true, false]; track on) {
+              <button
+                class="btn"
+                (click)="setState(d, on)"
+                [disabled]="!!deviceError || commandBusy || loadingDevices"
+              >
+                {{ on ? 'Uključi' : 'Isključi' }}
+              </button>
+            }
+          </div>
+        } @else {
+          <button
+            class="switch"
+            type="button"
+            role="switch"
+            [attr.aria-label]="d.name || d.type"
+            [attr.aria-checked]="d.isOn === true"
+            [disabled]="!d.isEnabled || !!wait || !!deviceError || commandBusy || loadingDevices"
+            (click)="setState(d, !d.isOn)"
+          ></button>
+        }
+      </div>
+    } @empty {
+      @if (!deviceError) {
+        <p class="empty">{{ loadingDevices ? 'Učitavam uređaje…' : 'Nema dodanih uređaja.' }}</p>
+      }
+    }
+    @if (deviceError) {
+      <p class="error" role="alert">{{ deviceError }}</p>
+    } @else if (commandMessage) {
+      <small role="status">{{ commandMessage }}</small>
+    }
+  </section>
+</div>

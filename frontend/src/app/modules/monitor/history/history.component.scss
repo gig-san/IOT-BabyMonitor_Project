@@ -1,0 +1,26 @@
+.page {
+  max-width: 840px;
+  margin: 7px auto 0;
+}
+.page > h1 {
+  font-size: clamp(26px, 4vw, 32px);
+}
+.page > .panel,
+.page > .link {
+  margin-top: 18px;
+}
+.panel {
+  padding: 23px 26px;
+}
+h2 {
+  font-size: 19px;
+}
+.sub {
+  margin: 5px 0;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .panel {
+    padding: 17px 16px;
+  }
+}

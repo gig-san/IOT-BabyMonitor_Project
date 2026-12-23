@@ -1,0 +1,150 @@
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: #fff;
+  padding: 20px;
+}
+.left {
+  background: linear-gradient(165deg, #ede9fb, #ddd6fa 58%, #ccc3f1);
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 4vw, 70px);
+  padding-bottom: 0;
+}
+.intro {
+  margin: auto 0 24px;
+  position: relative;
+  z-index: 1;
+  padding-top: 50px;
+}
+.intro p {
+  font-size: 18px;
+  margin-top: 20px;
+  max-width: 390px;
+  color: #5e5679;
+}
+h1 {
+  font-size: clamp(35px, 4.25vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.bear {
+  width: 123%;
+  margin: 0 -11.5%;
+  display: block;
+}
+.right {
+  display: grid;
+  place-items: center;
+  padding: 36px;
+}
+.box {
+  width: min(100%, 385px);
+}
+h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+form {
+  margin-top: 32px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 7px;
+  font-size: 14px;
+}
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #8e879f;
+}
+.input > i {
+  position: absolute;
+  left: 16px;
+}
+.input button {
+  position: absolute;
+  right: 6px;
+}
+input {
+  background: #fcfbfe;
+  width: 100%;
+  color: var(--ink);
+  padding: 15px 46px;
+}
+.error {
+  margin-top: 14px;
+}
+.btn {
+  width: 100%;
+  min-height: 49px;
+  color: var(--plum);
+  font-size: 16px;
+}
+.btn.primary {
+  margin-top: 23px;
+  color: white;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 21px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.divider:before,
+.divider:after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+small {
+  display: block;
+  text-align: center;
+  margin: 14px auto 0;
+  max-width: 285px;
+}
+@media (max-width: 760px) {
+  .login {
+    grid-template-columns: 100%;
+    padding: 10px;
+    align-content: start;
+  }
+  .left {
+    height: 138px;
+    padding: 20px 15px;
+    border-radius: 19px;
+  }
+  .intro {
+    display: none;
+  }
+  .bear {
+    position: absolute;
+    width: 65%;
+    right: 0;
+    bottom: -1px;
+    margin: 0;
+    max-width: 260px;
+  }
+  .right {
+    padding: 36px 16px;
+  }
+  .brand {
+    z-index: 1;
+  }
+  form {
+    margin-top: 22px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+}

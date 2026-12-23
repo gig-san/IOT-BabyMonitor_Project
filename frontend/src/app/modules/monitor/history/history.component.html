@@ -1,0 +1,21 @@
+<div class="page">
+  <h1>Historija buđenja</h1>
+  <p class="sub">
+    Ovdje su samo buđenja koja je roditelj potvrdio.
+    @if (!session.demo) {
+      Historija se čuva u ovom pregledniku i ne prenosi se na druge uređaje.
+    }
+  </p>
+  @if (log.warning) {
+    <p class="error">{{ log.warning }}</p>
+  }
+  @for (group of days; track group.day) {
+    <section class="panel pad">
+      <h2>{{ group.day }}</h2>
+      <app-wake-list [records]="group.entries" />
+    </section>
+  } @empty {
+    <section class="panel empty">Još nema potvrđenih buđenja.</section>
+  }
+  <a routerLink="/pregled" class="link"><i class="icon ChevronLeft"></i> Nazad na pregled</a>
+</div>

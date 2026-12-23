@@ -1,0 +1,90 @@
+.timeline {
+  margin: 8px 0 0;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 15px 0;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+.entry:last-child {
+  padding-bottom: 0;
+}
+.entry small {
+  display: block;
+  margin-top: 3px;
+}
+.entry strong {
+  font:
+    700 21px Nunito,
+    sans-serif;
+}
+.entry .clock {
+  font-weight: 700;
+  color: #635790;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  background: #f6f4fc;
+  border-radius: 10px;
+  padding: 6px 11px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.clock .icon {
+  width: 16px;
+  height: 16px;
+}
+.entry .tile {
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+}
+.entry .tile img {
+  width: 25px;
+}
+.entry .active {
+  color: #187868;
+  background: #e6f8f1;
+}
+
+@media (max-width: 895px) {
+  .entry {
+    gap: 12px;
+  }
+  .entry .tile {
+    display: none;
+  }
+}
+@media (max-width: 805px) {
+  .entry .tile {
+    display: inline-flex;
+  }
+}
+@media (max-width: 600px) {
+  .entry {
+    gap: 11px;
+    padding: 12px 0;
+  }
+  .entry strong {
+    font-size: 18px;
+  }
+  .entry .clock {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .entry .tile {
+    display: none;
+  }
+  .entry small {
+    font-size: 12px;
+  }
+}

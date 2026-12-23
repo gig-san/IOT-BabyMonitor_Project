@@ -1,0 +1,36 @@
+.panel {
+  overflow: hidden;
+}
+article {
+  padding: 24px 28px;
+  flex-wrap: wrap;
+}
+article + article {
+  border-top: 1px solid var(--line);
+}
+.row {
+  align-items: flex-start;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.unread {
+  background: #fcfbff;
+}
+.warning {
+  background: #fff0e2;
+  color: #bc612f;
+}
+p {
+  margin: 3px 0;
+}
+@media (max-width: 650px) {
+  article {
+    padding: 17px;
+  }
+  .row {
+    gap: 11px;
+  }
+  .link {
+    margin-left: 51px;
+  }
+}

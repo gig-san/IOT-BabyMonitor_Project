@@ -1,0 +1,63 @@
+<main class="login">
+  <section class="left">
+    <div class="brand"><img src="moon.svg" alt="" /> Baby Monitor</div>
+    <div class="intro">
+      <h1>Dječija soba<br />na jednom mjestu.</h1>
+      <p>Prati temperaturu, zvuk i svjetlost te upravljaj uređajima u sobi.</p>
+    </div>
+    <img src="san.svg" class="bear" alt="" />
+  </section>
+  <section class="right">
+    <div class="box">
+      @if (!offline) {
+        <h2>Dobro došli</h2>
+        <p>Prijavi se za pregled mjerenja.</p>
+        <form [formGroup]="form" (ngSubmit)="login()">
+          <label for="username">Korisničko ime</label>
+          <div class="input">
+            <i class="icon UserRound"></i>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="Unesi korisničko ime"
+            />
+          </div>
+          <label for="password">Lozinka</label>
+          <div class="input">
+            <i class="icon LockKeyhole"></i>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="Unesi lozinku"
+            />
+            <button
+              type="button"
+              class="square"
+              [attr.aria-label]="showPassword ? 'Sakrij lozinku' : 'Prikaži lozinku'"
+              (click)="showPassword = !showPassword"
+            >
+              <i class="icon" [class.Eye]="!showPassword" [class.EyeOff]="showPassword"></i>
+            </button>
+          </div>
+          @if (error) {
+            <p role="alert" class="error">{{ error }}</p>
+          }
+          <button type="submit" class="btn primary" [disabled]="busy">
+            {{ busy ? 'Prijava u toku…' : 'Prijavi se' }} <i class="icon ArrowRight"></i>
+          </button>
+        </form>
+        <div class="divider">ili</div>
+      } @else {
+        <h2>Demo prikaz</h2>
+      }
+      <button class="btn" (click)="enterDemo()" [disabled]="busy">
+        <i class="icon Play"></i> Isprobaj demo
+      </button>
+      <small>Demo koristi probne podatke i ne upravlja pravim uređajima.</small>
+    </div>
+  </section>
+</main>

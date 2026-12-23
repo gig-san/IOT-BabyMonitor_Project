@@ -1,0 +1,545 @@
+.hero {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 152px;
+  border-radius: 25px;
+  padding: 24px 36px;
+  background: linear-gradient(110deg, #ebe6fe 0%, #e9e4fb 50%, #dad0f6 100%);
+}
+.hero img {
+  position: absolute;
+  right: 4%;
+  height: 107%;
+  bottom: -2%;
+  z-index: -1;
+}
+.hero .row {
+  margin-top: 6px;
+  color: #645489;
+  font-size: 14px;
+  gap: 7px;
+}
+.hero .square {
+  width: 32px;
+  height: 32px;
+  background: #ffffff8c;
+  color: var(--plum);
+  margin-left: 6px;
+}
+.hero .icon {
+  width: 16px;
+  height: 16px;
+}
+.device {
+  padding: 21px 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.device + .device {
+  border-top: 1px solid var(--line);
+}
+.device .row {
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.device small {
+  display: block;
+  margin-top: 2px;
+}
+.device strong {
+  font-size: 16px;
+}
+.device .tile {
+  width: 45px;
+  height: 45px;
+  color: #756d8b;
+  background: #f1f0f6;
+}
+.device .on {
+  color: var(--plum);
+  background: #ede7ff;
+}
+.switch {
+  background: #d8d5e3;
+  width: 49px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 24px;
+  flex: none;
+}
+.switch:before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #34275325;
+  transition: transform 0.15s ease;
+}
+.switch[aria-checked='true'] {
+  background: #7758c1;
+}
+.switch[aria-checked='true']:before {
+  transform: translateX(21px);
+}
+.device .unknown {
+  gap: 5px;
+}
+.unknown .btn {
+  padding: 8px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 132px;
+}
+.hero .row {
+  margin-top: 8px;
+}
+.hero img {
+  right: 7%;
+  height: 108%;
+}
+.sensorInfo {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.sensorInfo a {
+  color: var(--plum);
+  font-weight: bold;
+}
+.status .big.uncertain {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.grid,
+.bottom {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bottom {
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  align-items: start;
+}
+.status {
+  padding: 20px 23px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 117px;
+}
+.status .tile {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+}
+.status i {
+  width: 27px;
+  height: 27px;
+}
+.temp .tile {
+  background: #ffebe2;
+  color: #e46a3b;
+}
+.sound .tile {
+  background: #ddf6ef;
+  color: #138772;
+}
+.light .tile {
+  background: #fff2d8;
+  color: #d68a13;
+}
+.sound.warn .tile {
+  background: #ffe8dc;
+  color: #c95728;
+}
+.status h2 {
+  font:
+    700 15px DM,
+    sans-serif;
+  letter-spacing: 0;
+  color: #6b657e;
+  margin-bottom: 5px;
+}
+.big {
+  font-size: clamp(21px, 2.35vw, 28px);
+}
+.temp .big:not(.uncertain) {
+  font-size: 30px;
+}
+.pad {
+  padding: 23px 26px;
+}
+h2 {
+  font-size: 22px;
+}
+.controls h2 {
+  margin-bottom: 5px;
+}
+.device {
+  padding: 18px 0;
+}
+.device:last-child {
+  padding-bottom: 0;
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.sim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 18px;
+  border: 1px dashed #d2cae6;
+  border-radius: 17px;
+  background: #eeebf866;
+}
+.sim label,
+.sim strong {
+  color: #675789;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sim .opts {
+  display: flex;
+  gap: 5px;
+}
+.sim button,
+.sim select {
+  background: white;
+  border: 1px solid #e7e2f0;
+  color: #675789;
+  font-size: 14px;
+  border-radius: 11px;
+  padding: 8px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim option {
+  font-weight: 400;
+  color: var(--ink);
+}
+.sim button[aria-pressed='true'] {
+  color: white;
+  background: var(--plum);
+  border-color: var(--plum);
+}
+.sim button[aria-pressed='false']:hover {
+  background: #f9f8ff;
+  border-color: #9d82d2;
+}
+.sim label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.sim .row {
+  gap: 12px;
+}
+.attention {
+  border: 1px solid #f2cfac;
+  background: #fff6eb;
+  border-radius: 18px;
+  padding: 15px 22px;
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.attention p {
+  color: #785132;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.attention h2 {
+  font-size: 19px;
+}
+.attention.confirmed {
+  background: #eaf7f4;
+  border-color: #b0e2d7;
+}
+.confirmed p {
+  color: #366c64;
+}
+
+.alertButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h2 + .link {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1020px) {
+  .status {
+    padding: 17px;
+    gap: 12px;
+  }
+  .status .tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+  }
+  .status i {
+    width: 23px;
+    height: 23px;
+  }
+  .big {
+    font-size: 22px;
+  }
+  .grid,
+  .bottom {
+    gap: 12px;
+  }
+  .pad {
+    padding: 20px;
+  }
+  .sim {
+    padding: 12px;
+    gap: 8px;
+  }
+  .sim button,
+  .sim select {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 895px) {
+  .sim {
+    flex-wrap: wrap;
+  }
+  .sim .row,
+  .sim label {
+    gap: 8px;
+  }
+  .sim .row {
+    flex-wrap: wrap;
+  }
+  .bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .status {
+    padding: 14px;
+    gap: 10px;
+  }
+  .hero img {
+    right: 1%;
+  }
+  .status .tile {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (max-width: 805px) {
+  .sim {
+    align-items: stretch;
+  }
+  .sim .row,
+  .sim label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .status {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .status h2 {
+    font-size: 14px;
+  }
+  .status .big {
+    font-size: 21px;
+  }
+  .hero {
+    padding: 20px 22px;
+    min-height: 117px;
+  }
+  .hero img {
+    height: auto;
+    width: 46%;
+    right: -1%;
+  }
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    padding: 15px 0 22px;
+  }
+  .grid,
+  .bottom {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .hero {
+    min-height: 108px;
+    border-radius: 19px;
+    padding: 17px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .hero img {
+    width: 50%;
+    right: -4%;
+  }
+  .hero .row {
+    font-size: 12px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .status {
+    flex-direction: row;
+    align-items: center;
+    padding: 11px 14px;
+    min-height: 0;
+    border-radius: 15px;
+    gap: 10px;
+  }
+  .status > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 6px;
+  }
+  .status h2 {
+    font-size: 14px;
+    margin: 0;
+  }
+  .status .big {
+    font-size: 19px;
+    text-align: right;
+  }
+  .status .tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .status i {
+    width: 21px;
+    height: 21px;
+  }
+  .sim {
+    margin-top: 12px;
+    gap: 10px;
+    padding: 12px;
+  }
+  .sim .row {
+    justify-content: space-between;
+  }
+  .sim .opts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.85fr 1.34fr 1.34fr;
+  }
+  .sim button {
+    padding: 9px 3px;
+  }
+  .sim label {
+    justify-content: space-between;
+  }
+  .sim label,
+  .sim strong {
+    font-size: 13px;
+  }
+  .sim select {
+    max-width: 60%;
+    padding: 7px 12px;
+  }
+  .pad {
+    padding: 17px 16px;
+  }
+  .attention {
+    margin-top: 12px;
+    padding: 15px 14px;
+  }
+  .alertButtons {
+    width: 100%;
+  }
+  .alertButtons .btn {
+    flex: 1;
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+
+  .device {
+    padding: 14px 0;
+  }
+  .device .tile {
+    width: 40px;
+    height: 40px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .sub {
+    font-size: 13px;
+  }
+  .link {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .status .big {
+    font-size: 17px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .sim button,
+  .sim select {
+    font-size: 12px;
+  }
+  .hero .row {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .status h2 {
+    font-size: 12px;
+  }
+  .status .big {
+    font-size: 16px;
+  }
+  .status {
+    gap: 7px;
+    padding: 10px;
+  }
+  .sim .opts {
+    gap: 3px;
+  }
+  .sim button {
+    font-size: 11px;
+  }
+  .alertButtons .btn {
+    font-size: 12px;
+  }
+  .device strong {
+    font-size: 14px;
+  }
+}

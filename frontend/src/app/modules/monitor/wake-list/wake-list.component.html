@@ -1,0 +1,19 @@
+<div class="timeline">
+  @for (w of records; track w) {
+    <div class="entry">
+      <span class="tile"><img src="moon.svg" alt="" /></span>
+      <div>
+        <strong>{{ clock(w.start) }}</strong>
+        <small
+          >{{ dateText(w.start) }} ·
+          {{ w.end === null ? 'Beba je budna' : 'Zaspala u ' + clock(w.end) }}</small
+        >
+      </div>
+      <div class="clock" [class.active]="w.end === null">
+        <i class="icon Clock3"></i>{{ duration(w.start, w.end) }}
+      </div>
+    </div>
+  } @empty {
+    <p class="empty">Još nema potvrđenih buđenja.</p>
+  }
+</div>

@@ -1,0 +1,35 @@
+<header>
+  <div class="wrap bar between">
+    <a class="brand" routerLink="/pregled"><img src="moon.svg" alt="" />Baby Monitor</a>
+    <nav aria-label="Glavni meni">
+      <a routerLink="/pregled" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><i class="icon House"></i>Pregled</a
+      >
+      <a routerLink="/budjenja" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><i class="icon History"></i>Buđenja</a
+      >
+      <a routerLink="/obavijesti" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <i class="icon Bell"></i>Obavijesti
+        @if (unread > 0) {
+          <span class="badge">{{ unread }}</span>
+        }
+      </a>
+    </nav>
+    <div class="row profile">
+      @if (session.demo) {
+        <span class="demo">Demo</span>
+      } @else {
+        <strong class="user">{{ session.username }}</strong>
+      }
+      <button
+        class="square"
+        (click)="logout()"
+        [attr.aria-label]="session.demo ? 'Napusti demo' : 'Odjavi se'"
+        [title]="session.demo ? 'Napusti demo' : 'Odjavi se'"
+      >
+        <i class="icon LogOut"></i>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap"><router-outlet /></main>

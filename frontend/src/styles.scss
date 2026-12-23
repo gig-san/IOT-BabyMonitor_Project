@@ -1,0 +1,247 @@
+@font-face {
+  font-family: DM;
+  src: url('/fonts/DMSans-400.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url('/fonts/DMSans-700.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url('/fonts/Nunito-700.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #2c2843;
+  --muted: #706c83;
+  --plum: #6749b2;
+  --lilac: #f0ebff;
+  --line: #ebe8f0;
+  --bg: #f8f8fc;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 DM,
+    Arial,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.brand,
+.big {
+  font-family: Nunito, Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 38px);
+}
+h2 {
+  font-size: 22px;
+}
+p,
+small,
+.muted {
+  color: var(--muted);
+}
+small {
+  font-size: 13px;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #a68ae7;
+  outline-offset: 3px;
+}
+a {
+  text-decoration: none;
+  color: var(--plum);
+}
+input,
+select {
+  border: 1px solid #ddd9e8;
+  background: white;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+select {
+  font-size: 14px;
+  max-width: 100%;
+}
+.row,
+.brand,
+.btn,
+.link,
+.square,
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand img {
+  width: 41px;
+}
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--plum);
+  gap: 6px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.btn {
+  padding: 11px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 12px;
+  font-weight: 700;
+  background: white;
+  border: 1px solid var(--line);
+}
+.btn:hover:not(:disabled),
+.square:hover:not(:disabled) {
+  background: #f3f0fc;
+}
+.btn.primary {
+  background: var(--plum);
+  color: white;
+  border-color: transparent;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #553c9e;
+}
+.square,
+.tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+}
+.tile {
+  background: var(--lilac);
+  color: var(--plum);
+}
+.panel {
+  border-radius: 23px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 12px rgba(54, 30, 90, 0.025);
+}
+.error {
+  padding: 12px 15px;
+  background: #fff0eb;
+  color: #9f372d;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.empty {
+  text-align: center;
+  padding: 32px 12px;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  flex: none;
+  background: currentColor;
+  mask: var(--symbol) center / contain no-repeat;
+  vertical-align: middle;
+}
+@each $name in Bell, House, History, LogOut, ArrowRight, Eye, EyeOff, LockKeyhole, UserRound,
+  Thermometer, Sun, AudioLines, RefreshCw, LampDesk, Fan, Volume2, CheckCheck, Clock3, ChevronLeft,
+  ChevronRight, ChevronDown, Info, Wind, Play, CalendarDays, Power, ChartLine
+{
+  .#{$name} {
+    --symbol: url('/icons/#{$name}.svg');
+  }
+}
+.heading {
+  margin: 20px 0 24px;
+  flex-wrap: wrap;
+}
+.heading p {
+  margin-top: 6px;
+}
+.pager {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .panel {
+    border-radius: 18px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 33px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .heading {
+    margin: 6px 0 16px;
+  }
+}

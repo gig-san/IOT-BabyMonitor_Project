@@ -1,0 +1,90 @@
+<div class="between heading">
+  <div>
+    <h1>Obavijesti</h1>
+    <p>Kratki zvukovi ne pokreću upozorenje na mogući plač.</p>
+  </div>
+  @if (!room.session.demo) {
+    <button class="btn" [disabled]="busy" (click)="load(1)">
+      <i class="icon RefreshCw"></i> Osvježi
+    </button>
+  }
+</div>
+@if (error) {
+  <p class="error" role="alert">{{ error }}</p>
+}
+<section class="panel">
+  @if (room.promptAt !== null) {
+    <article class="between unread">
+      <div class="row">
+        <div class="tile warning"><i class="icon Bell"></i></div>
+        <div>
+          <strong>Mogući plač</strong>
+          <p>Provjeri je li beba budna.</p>
+          <small>{{ clock(room.promptAt) }}</small>
+        </div>
+      </div>
+      <a class="link" routerLink="/pregled">Provjeri <i class="icon ArrowRight"></i></a>
+    </article>
+  }
+  @if (room.session.demo) {
+    @for (w of room.log.records.slice(0, 2); track w) {
+      <article class="between">
+        <div class="row">
+          <div class="tile"><i class="icon CheckCheck"></i></div>
+          <div>
+            <strong>Buđenje potvrđeno</strong>
+            <p>
+              {{ w.end === null ? 'Beba je budna.' : 'Beba je ponovo zaspala u ' + clock(w.end) + '.' }}
+            </p>
+            <small>{{ clock(w.start, true) }}</small>
+          </div>
+        </div>
+      </article>
+    }
+  } @else if (page) {
+    @for (n of page.items; track n.id) {
+      <article class="between" [class.unread]="!n.isRead">
+        <div class="row">
+          <div class="tile" [class.warning]="n.severity === 'Warning'"><i class="icon Bell"></i></div>
+          <div>
+            <strong>{{ safeNotice(n.title) || 'Obavijest' }}</strong>
+            <p>{{ safeNotice(n.message) }}</p>
+            <small>{{ localTime(n.createdAt, true) }}</small>
+          </div>
+        </div>
+        @if (!n.isRead) {
+          <button (click)="mark(n)" [disabled]="busy" class="link">
+            <i class="icon CheckCheck"></i>Označi kao pročitano
+          </button>
+        }
+      </article>
+    } @empty {
+      @if (room.promptAt === null) {
+        <p class="empty">Nema obavijesti.</p>
+      }
+    }
+    @if (page.totalPages > 1) {
+      <div class="pager">
+        <button
+          class="square"
+          aria-label="Prethodna stranica"
+          [disabled]="busy || page.pageNumber <= 1"
+          (click)="load(page.pageNumber - 1)"
+        >
+          <i class="icon ChevronLeft"></i>
+        </button>
+        {{ page.pageNumber }} / {{ page.totalPages }}
+        <button
+          class="square"
+          aria-label="Sljedeća stranica"
+          [disabled]="busy || page.pageNumber >= page.totalPages"
+          (click)="load(page.pageNumber + 1)"
+        >
+          <i class="icon ChevronRight"></i>
+        </button>
+      </div>
+    }
+  } @else if (busy) {
+    <p class="empty">Učitavam obavijesti…</p>
+  }
+</section>
