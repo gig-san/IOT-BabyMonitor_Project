@@ -59,6 +59,18 @@ builder.Services.AddScoped<DeviceCommandService>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+    {
+        policy.WithOrigins(
+            "https://iot-babymonitorproject-production.up.railway.app"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 if (app.Configuration.GetValue<bool>("Database:MigrateOnly"))
@@ -78,6 +90,10 @@ if (app.Configuration.GetValue<bool>("Database:MigrateOnly"))
 }
 
 app.UseExceptionHandler();
+
+app.UseRouting();
+
+app.UseCors("FrontendPolicy");
 
 app.UseAuthentication();
 app.UseAuthorization();

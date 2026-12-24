@@ -1,3 +1,9 @@
-// Tokom razvoja Angular šalje /api zahtjeve kroz proxy.conf.json.
-// Kod objave podesi isti prefiks na serveru ili upiši HTTPS adresu svog API-ja s /api.
-export const environment = { apiUrl: '/api' };
+// U razvojnom načinu (npm start) zahtjevi prolaze kroz proxy.conf.json.
+// U produkciji se Angular direktno povezuje s API-jem na Railwayu.
+import { isDevMode } from '@angular/core';
+
+export const environment = {
+  apiUrl: isDevMode()
+    ? '/api'
+    : 'https://iot-babymonitor-production.up.railway.app/api',
+};
