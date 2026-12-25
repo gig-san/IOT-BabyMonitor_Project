@@ -1,10 +1,12 @@
-﻿namespace BabyMonitor.API.Features.SensorReadings.Query.GetLatest
+namespace BabyMonitor.API.Features.SensorReadings.Query.GetLatest
 {
     public record GetLatestSensorReadingDto(
      int SensorId,
      string SensorName,
      string Unit,
      double? Value,
-     DateTime? RecordedAt
+     DateTime? RecordedAt,
+     int? LastLongSoundEventId,
+     DateTime? LastLongSoundEventAt
  );
 }

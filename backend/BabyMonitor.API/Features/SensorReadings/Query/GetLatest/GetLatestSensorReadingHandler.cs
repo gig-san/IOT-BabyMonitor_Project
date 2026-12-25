@@ -1,4 +1,6 @@
-﻿using BabyMonitor.API.Data;
+using BabyMonitor.API.Data;
+using BabyMonitor.API.Common;
+using BabyMonitor.API.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -33,7 +35,27 @@ namespace BabyMonitor.API.Features.SensorReadings.Query.GetLatest
                         .OrderByDescending(r => r.RecordedAt)
                         .ThenByDescending(r => r.Id)
                         .Select(r => (DateTime?)r.RecordedAt)
-                        .FirstOrDefault()
+                        .FirstOrDefault(),
+
+                    x.Type == SensorType.Sound
+                        ? db.Notifications
+                            .Where(n => n.Title == LongSoundEvent.Title &&
+                                        n.SensorReading != null &&
+                                        n.SensorReading.SensorId == x.Id)
+                            .OrderByDescending(n => n.Id)
+                            .Select(n => (int?)n.Id)
+                            .FirstOrDefault()
+                        : null,
+
+                    x.Type == SensorType.Sound
+                        ? db.Notifications
+                            .Where(n => n.Title == LongSoundEvent.Title &&
+                                        n.SensorReading != null &&
+                                        n.SensorReading.SensorId == x.Id)
+                            .OrderByDescending(n => n.Id)
+                            .Select(n => (DateTime?)n.CreatedAt)
+                            .FirstOrDefault()
+                        : null
                 ))
                 .ToListAsync(cancellationToken);
 
