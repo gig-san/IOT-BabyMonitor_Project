@@ -9,10 +9,13 @@ void pripremiDiode() {
   ugasiDiode();
 }
 
-void upravljajDiodama(float temperatura) {
-  ugasiDiode();
-
-  if (!isfinite(temperatura)) {
-    return;
-  }
+void upravljajDiodama(bool sistemIspravan) {
+    if (sistemIspravan) {
+        digitalWrite(crvenaLed, LOW);
+        digitalWrite(zelenaLed, HIGH);
+    }
+    else {
+        digitalWrite(zelenaLed, LOW);
+        digitalWrite(crvenaLed, HIGH);
+    }
 }

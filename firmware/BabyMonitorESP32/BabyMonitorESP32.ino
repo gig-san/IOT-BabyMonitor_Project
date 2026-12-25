@@ -15,6 +15,15 @@
 void setup() {
 
   Serial.begin(115200);
+  pripremiDiode();
+  upravljajDiodama(false);
+
+  pripremiRGB();
+
+  pripremiBuzzer();
+ 
+  pripremiVentilator();
+  
   poveziNaWifi();
   pokreniBMP280();
   pokreniBH1750();
@@ -24,8 +33,15 @@ void setup() {
 }
 
 void loop() {
+
  provjeriWiFi();
+
+ if (WiFi.status() != WL_CONNECTED || trebaNovaPrijava()) {
+        resetujStatusSlanja();
+        upravljajDiodama(false);
+  }
  odrzavajPrijavu();
+ preuzmiKomande();
 
  // zvuk pratimo uvijek ne u nekom intervalu
  pratiZvuk();
@@ -41,10 +57,14 @@ void loop() {
     posaljiTemperaturu(temperatura); // saljemo backendu
 
     float svjetlost = ocitajSvjetlost();
+    upravljajRGB(svjetlost);
     posaljiSvjetlost(svjetlost);
 
     int zrak = ocitajZrak();
+    upravljajVentilatorom(temperatura, zrak);
     posaljiZrak(zrak);
- }
 
+
+ }
+  upravljajDiodama(sistemJeIspravan());
 }
