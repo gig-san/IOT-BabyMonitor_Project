@@ -1,6 +1,5 @@
 
 Adafruit_BMP280 bmp;
-
 bool pokreniBMP280() {
   if (!Wire.begin(BMPsdaPin, BMPsclPin)) {
 
@@ -14,16 +13,14 @@ bool pokreniBMP280() {
     return true;
   }
 
-  if (bmp.begin(0x77)) {
-    Serial.println("BMP280 je spreman na adresi 0x77.");
-    return true;
-  }
-
   Serial.println("BMP280 nije pronadjen.");
   return false;
 }
 
 float ocitajTemperaturu() {
-  return bmp.readTemperature();
+  float t = bmp.readTemperature();
+  Serial.print("Ocitana temperatura: ");
+  Serial.println(t);
+  return t;
 }
 

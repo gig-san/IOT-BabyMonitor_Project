@@ -1,37 +1,47 @@
 
 #include <Wire.h>
 #include <Adafruit_BMP280.h>
+#include <BH1750.h>
 #include "Postavke.h"
+#include "Tajne.h"
+#include <WiFi.h>
+
+#include <HTTPClient.h>
+#include <WiFiClientSecure.h>
+#include <ArduinoJson.h>
+#include <time.h>
+#include "Certifikati.h"
 
 void setup() {
-  Serial.begin(115200);
-  pripremiDiode();
 
-  if (!pokreniBMP280()) {
-    Serial.println("Provjeri napajanje i SDA/SCL veze pa resetuj ESP32.");
-    while (true) {
-      delay(1000);
-    }
-  }
+  Serial.begin(115200);
+  poveziNaWifi();
+  pokreniBMP280();
+  pokreniBH1750();
+
+  pinMode(pinZvuka, INPUT);
+  
 }
 
 void loop() {
-  float temperatura = ocitajTemperaturu();
+ provjeriWiFi();
+ odrzavajPrijavu();
 
-  if (isfinite(temperatura)) 
-  {
+ // zvuk pratimo uvijek ne u nekom intervalu
+ pratiZvuk();
+ posaljiZvuk();
+ static unsigned long zadnjeMjerenje = 0;
 
-    Serial.print("Temperatura (C) = ");
-    Serial.println(temperatura, 1);
 
-  } 
-  else 
-  {
+ if(millis()- zadnjeMjerenje >= intervalMjerenjaMs)
+ {
+    zadnjeMjerenje=millis();
 
-    Serial.println("Neispravno ocitanje temperature.");
-  }
+    float temperatura = ocitajTemperaturu();
+    posaljiTemperaturu(temperatura); // saljemo backendu
 
-  upravljajDiodama(temperatura);
+    float svjetlost = ocitajSvjetlost();
+    posaljiSvjetlost(svjetlost);
+ }
 
-  delay(intervalMjerenjaMs);
 }

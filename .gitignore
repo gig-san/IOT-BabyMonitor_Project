@@ -26,4 +26,4 @@ build/
 *.hex
 *.map
 *.ino.cpp
-secrets.h
+Tajne.h
