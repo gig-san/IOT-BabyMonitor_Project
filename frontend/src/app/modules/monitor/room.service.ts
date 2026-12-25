@@ -1,6 +1,6 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, finalize, forkJoin, interval, of, switchMap, map } from 'rxjs';
+import { catchError, finalize, forkJoin, interval, of, switchMap } from 'rxjs';
 import { MonitorApiService } from '../../api-services/monitor/monitor-api.service';
 import { LatestReading, Sensor } from '../../api-services/monitor/monitor-api.models';
 import { SessionService } from '../../core/services/session.service';
@@ -43,6 +43,7 @@ export class RoomService {
   private intervalMs = 1000;
   private lastConfig = 0;
   private lastSound: number | null = null;
+  private lastLongSoundEventId: number | null = null;
 
   get sound() {
     if (this.mode === 'missing') return 'Bez očitanja';
@@ -219,78 +220,9 @@ export class RoomService {
             this.airQuality = 'Na granici';
           }
 
-          // ZVUK
-
-          if (!sound?.recordedAt || sound.value === null) {
-            this.lastSound = null;
-            this.dismissed = false;
-            this.mode = 'missing';
-
-            return of(null);
-          }
-
-          const time = timestamp(sound.recordedAt);
-
-          if (this.lastSound === time) return of(null);
-
-          const latest: Sample = {
-            time,
-            level: level(sound.value, sound.unit),
-          };
-
-          if (
-            soundMode([latest], this.intervalMs) === 'quiet'
-          ) {
-            this.lastSound = time;
-            this.apply('quiet', time);
-
-            return of(null);
-          }
-
-          return this.api.recentSound(sound.sensorId).pipe(
-            map((result) => {
-              const earlier = (result.items ?? [])
-                .filter(
-                  (r) =>
-                    r.sensorId === sound.sensorId &&
-                    timestamp(r.recordedAt) < time
-                )
-                .map((r) => ({
-                  time: timestamp(r.recordedAt),
-                  level: level(r.value, sound.unit),
-                }));
-
-              const recent = earlier.filter(
-                (r) => r.time > this.ignoreThrough
-              );
-
-              if (
-                this.lastSound !== null &&
-                time - this.lastSound >
-                  Math.max(30000, 3 * this.intervalMs)
-              ) {
-                this.dismissed = false;
-              }
-
-              this.lastSound = time;
-
-              this.apply(
-                soundMode([latest, ...recent], this.intervalMs),
-                time
-              );
-
-              return null;
-            }),
-
-            catchError(() => {
-              this.mode = 'missing';
-
-              this.error =
-                'Ne mogu provjeriti trajanje zvuka. Pokušat ću ponovo.';
-
-              return of(null);
-            })
-          );
+          // ZVUK: trajanje određuje ESP32; historija HTTP očitanja nije tajmer.
+          this.updateSound(sound);
+          return of(null);
         }),
 
         takeUntilDestroyed(this.destroy),
@@ -310,6 +242,58 @@ export class RoomService {
             'Osvježavanje nije uspjelo. Provjeri vezu i pokušaj ponovo.';
         },
       });
+  }
+
+  private updateSound(sound?: LatestReading) {
+    if (!sound?.recordedAt || sound.value === null) {
+      this.lastSound = null;
+      this.dismissed = false;
+      this.mode = 'missing';
+      return;
+    }
+
+    const time = timestamp(sound.recordedAt);
+    const eventId = sound.lastLongSoundEventId;
+    const eventAt = sound.lastLongSoundEventAt
+      ? timestamp(sound.lastLongSoundEventAt)
+      : NaN;
+
+    // Backend zadrži posljednji događaj i nakon novih, običnih mjerenja.
+    // Jedan događaj se obrađuje jednom, ne pri svakom osvježavanju.
+    if (
+      typeof eventId === 'number' &&
+      Number.isSafeInteger(eventId) &&
+      eventId > 0 &&
+      eventId !== this.lastLongSoundEventId
+    ) {
+      this.lastLongSoundEventId = eventId;
+      const age = Date.now() - eventAt;
+
+      // Stariji događaji ostaju u obavijestima, bez ponovnog otvaranja popupa.
+      if (
+        Number.isFinite(eventAt) &&
+        age >= -5000 &&
+        age <= 60000 &&
+        eventAt > this.ignoreThrough
+      ) {
+        this.lastSound = time;
+        this.dismissed = false;
+        this.apply('long', eventAt);
+        return;
+      }
+    }
+
+    if (this.lastSound === time) return;
+    this.lastSound = time;
+
+    const latest: Sample = {
+      time,
+      level: level(sound.value, sound.unit),
+    };
+
+    // Samo posljednji uzorak ne može dokazati trajanje zvuka.
+    // Koristi ga za prikaz tišine ili kratkog zvuka.
+    this.apply(soundMode([latest], this.intervalMs), time);
   }
 
   private find(

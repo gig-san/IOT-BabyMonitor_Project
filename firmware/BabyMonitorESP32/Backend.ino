@@ -221,23 +221,75 @@ void posaljiSvjetlost(float lux) {
     idSenzoraSvjetlosti, lux);
 }
 
-void posaljiZvuk() {
+// Ove deklaracije povezuju Backend.ino i Buzzer.ino.
+int preuzmiDugiZvuk();
+void zapamtiDugiZvuk(int vrijednost);
+
+// Šaljemo jačinu i oznaku događaja u JEDNOM POST zahtjevu za zvuk.
+bool posaljiZvucnoOcitanje(int zvuk, bool dugotrajanZvuk)
+{
+    if (zvuk < 0 || WiFi.status() != WL_CONNECTED || trebaNovaPrijava())
+        return false;
+
+    JsonDocument podaci;
+    podaci["sensorId"] = idSenzoraZvuka;
+    podaci["value"] = zvuk;
+    podaci["longSoundDetected"] = dugotrajanZvuk;
+    String json;
+    if (serializeJson(podaci, json) == 0)
+        return false;
+
+    WiFiClientSecure klijent;
+    klijent.setCACert(railwayCA);
+    HTTPClient http;
+    String url = String(apiUrl) + "/SensorReadings";
+
+    if (!http.begin(klijent, url))
+        return false;
+
+    http.setTimeout(5000);
+    http.setConnectTimeout(5000);
+    http.addHeader("Content-Type", "application/json");
+    http.addHeader("Authorization", "Bearer " + pristupniToken);
+
+    int status = http.POST(json);
+    http.end();
+
+    if (status == 401)
+        pristupniToken = "";
+
+    Serial.printf("Zvuk: %d | dugotrajan=%d | status=%d\n",
+                  zvuk, (int)dugotrajanZvuk, status);
+    return status >= 200 && status < 300;
+}
+
+void posaljiZvuk()
+{
     static unsigned long zadnjeSlanje = 0;
+
+    if (WiFi.status() != WL_CONNECTED || trebaNovaPrijava())
+        return;
 
     if (millis() - zadnjeSlanje < intervalSlanjaZvuka)
         return;
 
     zadnjeSlanje = millis();
-    int zvuk = ocitajZvuk();
-    if (zvuk < 0)
-     return;
 
-    if (WiFi.status() != WL_CONNECTED || trebaNovaPrijava())
+    int zvuk = ocitajZvuk();
+    int dogadjaj = preuzmiDugiZvuk();
+
+    // Ako se buka već završila, zadrži stvarnu amplitudu zapamćenog događaja.
+    if (dogadjaj > zvuk)
+        zvuk = dogadjaj;
+
+    if (zvuk < 0)
         return;
 
-    zvukPoslan = posaljiOcitanje(
-    idSenzoraZvuka, zvuk);
+    bool uspjeh = posaljiZvucnoOcitanje(zvuk, dogadjaj >= 0);
+    if (!uspjeh && dogadjaj >= 0)
+        zapamtiDugiZvuk(dogadjaj);
 }
+
 //MQ135
 void posaljiZrak(int zrak) {
     static unsigned long zadnjeSlanje = 0;

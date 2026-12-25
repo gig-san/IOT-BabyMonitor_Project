@@ -5,6 +5,21 @@
 // Ovu varijablu čita i StanjaAktuatora.ino.
 std::atomic<bool> buzzerAktivan{false};
 std::atomic<bool> preskociMikrofon{false};
+
+// Događaj ostaje u memoriji dok ga Backend.ino ne preuzme radi slanja.
+// Čuvamo stvarno izmjerenu amplitudu, ne izmišljenu vrijednost.
+std::atomic<int> cekajuciDugiZvuk{-1};
+
+void zapamtiDugiZvuk(int vrijednost) {
+    int prethodna = cekajuciDugiZvuk.load();
+    while (vrijednost > prethodna &&
+           !cekajuciDugiZvuk.compare_exchange_weak(prethodna, vrijednost)) {}
+}
+
+int preuzmiDugiZvuk() {
+    return cekajuciDugiZvuk.exchange(-1);
+}
+
 esp_timer_handle_t tajmerBuzzera = nullptr;
 const unsigned long ritamBuzzera[] = {120, 150, 120, 150, 260, 1200};
 
@@ -85,12 +100,14 @@ void obradiUzorakZvuka(int zvuk) {
     static unsigned long zadnjiIspis = 0;
     static unsigned long pocetakTisine = 0;
     static bool mjerimTisinu = false;
+    static bool prijavljenDugiZvuk = false;
     static int brojGlasnih = 0;
     static int maksimum = 0;
     const unsigned long sada = millis();
     maksimum = max(maksimum, zvuk);
 
     bool bioAktivan, aktivan, rucno;
+    bool noviDogadjaj = false;
     portENTER_CRITICAL(&bravaBuzzera);
     bioAktivan = buzzerAktivan.load();
     // Vrijeme komande se uzima pod istom zaštitom kao novo vrijeme.
@@ -108,8 +125,16 @@ void obradiUzorakZvuka(int zvuk) {
         }
         zadnjiGlasan = sada;
         if (brojGlasnih < 3) ++brojGlasnih;
-        if (!rucno && brojGlasnih >= 3 && sada - pocetak > trajanjeBuke)
-            aktivan = true;
+        if (brojGlasnih >= 3 && sada - pocetak > trajanjeBuke) {
+            // Detekcija zvuka je nezavisna od režima upravljanja buzzerom.
+            if (!prijavljenDugiZvuk) {
+                prijavljenDugiZvuk = true;
+                zapamtiDugiZvuk(zvuk);
+                noviDogadjaj = true;
+            }
+            if (!rucno)
+                aktivan = true;
+        }
     } else {
         if (!mjerimTisinu) {
             pocetakTisine = sada;
@@ -117,12 +142,17 @@ void obradiUzorakZvuka(int zvuk) {
         }
         if (sada - zadnjiGlasan > dozvoljenaPauzaMs)
             brojGlasnih = 0;
-        if (!rucno && sada - pocetakTisine >= dozvoljenaPauzaMs)
-            aktivan = false;
+        if (sada - pocetakTisine >= dozvoljenaPauzaMs) {
+            prijavljenDugiZvuk = false;
+            if (!rucno)
+                aktivan = false;
+        }
     }
     buzzerAktivan.store(aktivan);
     portEXIT_CRITICAL(&bravaBuzzera);
 
+    if (noviDogadjaj)
+        Serial.println("DOGADJAJ: dugotrajan zvuk zapamcen za backend");
     if (aktivan != bioAktivan)
         Serial.println(aktivan ? "AUTO: Buzzer ON" : "AUTO: Buzzer OFF");
     if (sada - zadnjiIspis >= 500UL) {

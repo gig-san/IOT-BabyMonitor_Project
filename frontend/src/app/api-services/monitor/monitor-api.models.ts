@@ -10,6 +10,8 @@ export interface LatestReading {
   value: number | null;
   unit: string | null;
   recordedAt: string | null;
+  lastLongSoundEventId?: number | null;
+  lastLongSoundEventAt?: string | null;
 }
 export interface Reading {
   id: number;
