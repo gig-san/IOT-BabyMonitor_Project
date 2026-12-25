@@ -2,25 +2,18 @@
 int najjaciZvuk = 0;
 
 void pratiZvuk() {
-    static int najmanja = 4095;
-    static int najveca = 0;
-    static unsigned long pocetak = millis();
+    int najmanja = 4095;
+    int najveca = 0;
+    unsigned long pocetak = millis();
+    while (millis() - pocetak < 50) {
 
-    int vrijednost = analogRead(pinZvuka);
-
-    najmanja = min(najmanja, vrijednost);
-    najveca = max(najveca, vrijednost);
-
-    if (millis() - pocetak >= 50) {
-
-       int jacina = najveca - najmanja;
-
-        najjaciZvuk = max(najjaciZvuk, jacina);
-
-        najmanja = 4095;
-        najveca = 0;
-        pocetak = millis();
+        int vrijednost = analogRead(pinZvuka);
+        najmanja = min(najmanja, vrijednost);
+        najveca = max(najveca, vrijednost);
     }
+
+    int jacina = najveca - najmanja;
+    najjaciZvuk = max(najjaciZvuk, jacina);
 }
 
 int ocitajZvuk() {

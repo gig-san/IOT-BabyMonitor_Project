@@ -215,7 +215,7 @@ void posaljiSvjetlost(float lux) {
 void posaljiZvuk() {
     static unsigned long zadnjeSlanje = 0;
 
-    if (millis() - zadnjeSlanje < intervalSlanja)
+    if (millis() - zadnjeSlanje < intervalSlanjaZvuka)
         return;
 
     zadnjeSlanje = millis();

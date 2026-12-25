@@ -22,6 +22,7 @@ const int crvenaLed = 33;
 
 const float pragTemperature = 28.0f;
 const unsigned long intervalMjerenjaMs = 2000;
+const unsigned long intervalSlanjaZvuka = 1000;
 
 const char* apiUrl="https://iot-babymonitor-production.up.railway.app/api";
 

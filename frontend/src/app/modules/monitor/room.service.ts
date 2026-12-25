@@ -26,7 +26,7 @@ export class RoomService {
   private dismissed = false;
   private ignoreThrough = 0;
   private sensors: Sensor[] = [];
-  private intervalMs = 5000;
+  private intervalMs = 1000;
   private lastConfig = 0;
   private lastSound: number | null = null;
 
@@ -46,7 +46,7 @@ export class RoomService {
     }
     this.refresh();
     // Radi samo uz otvorenu aplikaciju. ESP32 šalje očitanja nezavisno.
-    interval(10000)
+    interval(2000)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe(() => {
         if (!document.hidden) this.refresh();

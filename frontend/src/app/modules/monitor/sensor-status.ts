@@ -26,24 +26,34 @@ export function lightDescription(fraction: number) {
 // Dva osvježavanja ekrana s istim mjerenjem nisu dva zvuka.
 export function soundMode(samples: Sample[], intervalMs: number): SoundMode {
   const sorted = samples
-    .filter((s) => Number.isFinite(s.time) && Number.isFinite(s.level))
+    .filter(s => Number.isFinite(s.time) && Number.isFinite(s.level))
     .sort((a, b) => b.time - a.time);
-  const recent: Sample[] = [];
-  for (const sample of sorted) {
-    const previous = recent.at(-1);
-    if (previous) {
-      const gap = previous.time - sample.time;
-      if (gap < intervalMs * 0.5) continue;
-      if (gap > intervalMs * 1.8) break;
-    }
-    recent.push(sample);
-    if (recent.length === 4) break;
+
+  if (!sorted.length) return 'missing';
+
+  const latest = sorted[0];
+
+  if (latest.level < calibration.soundLimit)
+    return 'quiet';
+
+  let previous = latest;
+  let count = 1;
+
+  for (const sample of sorted.slice(1)) {
+    const gap = previous.time - sample.time;
+
+    if (gap <= 0) continue;
+    if (gap > intervalMs * 2.5) break;
+    if (sample.level < calibration.soundLimit) break;
+
+    previous = sample;
+    count++;
+
+    if (count >= 3 && latest.time - sample.time > 2000)
+      return 'long';
   }
-  if (!recent.length) return 'missing';
-  const loud = (s: Sample) => s.level >= calibration.soundLimit;
-  if (!loud(recent[0])) return 'quiet';
-  // Tri pojačana očitanja od posljednja četiri uključujući posljednje.
-  return recent.filter(loud).length >= 3 ? 'long' : 'short';
+
+  return 'short';
 }
 
 export function safeNotice(text: string | null) {
