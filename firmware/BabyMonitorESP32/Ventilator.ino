@@ -1,20 +1,27 @@
 bool ventilatorRucniRezim = false;
 unsigned long vrijemeRucneKomandeVentilatora = 0;
+bool ventilatorRadi = false;
+
+bool jeVentilatorUkljucen() {
+    return ventilatorRadi;
+}
 
 void pripremiVentilator() {
     pinMode(pinVentilatora, OUTPUT);
     digitalWrite(pinVentilatora, LOW);
+    ventilatorRadi = false;
 }
 
 void ukljuciVentilator() {
     digitalWrite(pinVentilatora, HIGH);
+    ventilatorRadi = true;
 }
 
 void iskljuciVentilator() {
     digitalWrite(pinVentilatora, LOW);
+    ventilatorRadi = false;
 }
 
-// Rucno upravljanje preko aplikacije
 void rucnoUpravljajVentilatorom(bool stanje) {
     ventilatorRucniRezim = true;
     vrijemeRucneKomandeVentilatora = millis();
@@ -25,29 +32,21 @@ void rucnoUpravljajVentilatorom(bool stanje) {
         iskljuciVentilator();
 }
 
-// Automatsko upravljanje ventilatorom
 void upravljajVentilatorom(float temperatura, int zrak) {
-
-    // Rucna komanda ima prioritet 60 sekundi
     if (ventilatorRucniRezim) {
-        if (millis() - vrijemeRucneKomandeVentilatora < 60000)
+        if (millis() - vrijemeRucneKomandeVentilatora < 60000UL)
             return;
 
         ventilatorRucniRezim = false;
     }
 
-    // Ukljucivanje ventilatora
     if ((isfinite(temperatura) && temperatura >= pragTemperature)
         || zrak > pragZraka) {
-
         ukljuciVentilator();
     }
-
-    // Iskljucivanje ventilatora
     else if (isfinite(temperatura)
              && temperatura <= pragGasenjaTemperature
              && zrak < pragGasenjaZraka) {
-
         iskljuciVentilator();
     }
 }

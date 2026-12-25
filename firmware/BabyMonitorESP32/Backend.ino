@@ -229,7 +229,8 @@ void posaljiZvuk() {
 
     zadnjeSlanje = millis();
     int zvuk = ocitajZvuk();
-    upravljajBuzzerom(zvuk);
+    if (zvuk < 0)
+     return;
 
     if (WiFi.status() != WL_CONNECTED || trebaNovaPrijava())
         return;
