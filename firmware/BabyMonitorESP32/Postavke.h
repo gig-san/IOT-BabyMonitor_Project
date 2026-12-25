@@ -19,6 +19,8 @@ const int idSenzoraZvuka = 3;
 const int zelenaLed = 25;
 const int crvenaLed = 33;
 
+const int pinZraka = 35;
+const int idSenzoraZraka = 4;
 
 const float pragTemperature = 28.0f;
 const unsigned long intervalMjerenjaMs = 2000;

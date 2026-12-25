@@ -20,7 +20,7 @@ void setup() {
   pokreniBH1750();
 
   pinMode(pinZvuka, INPUT);
-  
+  pinMode(pinZraka, INPUT);
 }
 
 void loop() {
@@ -42,6 +42,9 @@ void loop() {
 
     float svjetlost = ocitajSvjetlost();
     posaljiSvjetlost(svjetlost);
+
+    int zrak = ocitajZrak();
+    posaljiZrak(zrak);
  }
 
 }

@@ -226,6 +226,20 @@ void posaljiZvuk() {
 
     posaljiOcitanje(idSenzoraZvuka, zvuk);
 }
+//MQ135
+void posaljiZrak(int zrak) {
+    static unsigned long zadnjeSlanje = 0;
+
+    if (WiFi.status() != WL_CONNECTED || trebaNovaPrijava())
+        return;
+
+    if (millis() - zadnjeSlanje < intervalSlanja)
+        return;
+
+    zadnjeSlanje = millis();
+
+    posaljiOcitanje(idSenzoraZraka, zrak);
+}
 
 
 

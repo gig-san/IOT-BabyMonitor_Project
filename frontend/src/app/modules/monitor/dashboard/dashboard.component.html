@@ -23,29 +23,66 @@
   <p class="error" role="alert">{{ room.error }}</p>
 }
 <div class="grid" aria-live="polite">
+
+ 
   <div class="panel status temp">
-    <span class="tile"><i class="icon Thermometer"></i></span>
+    <span class="tile">
+      <i class="icon Thermometer"></i>
+    </span>
     <div>
       <h2>Temperatura</h2>
-      <div class="big" [class.uncertain]="room.temperature === 'Bez očitanja'">
+      <div class="big"
+           [class.uncertain]="room.temperature === 'Bez očitanja'">
         {{ room.temperature }}
       </div>
     </div>
   </div>
-  <div class="panel status sound" [class.warn]="room.promptAt !== null">
-    <span class="tile"><i class="icon AudioLines"></i></span>
+
+ 
+  <div class="panel status sound"
+       [class.warn]="room.promptAt !== null">
+    <span class="tile">
+      <i class="icon AudioLines"></i>
+    </span>
     <div>
       <h2>Zvuk</h2>
-      <div class="big" [class.uncertain]="room.mode === 'missing'">{{ room.sound }}</div>
+      <div class="big"
+           [class.uncertain]="room.mode === 'missing'">
+        {{ room.sound }}
+      </div>
     </div>
   </div>
+
+ 
   <div class="panel status light">
-    <span class="tile"><i class="icon Sun"></i></span>
+    <span class="tile">
+      <i class="icon Sun"></i>
+    </span>
     <div>
       <h2>Svjetlost</h2>
-      <div class="big" [class.uncertain]="room.light === 'Bez očitanja'">{{ room.light }}</div>
+      <div class="big"
+           [class.uncertain]="room.light === 'Bez očitanja'">
+        {{ room.light }}
+      </div>
     </div>
   </div>
+
+ 
+  <div class="panel status air"
+       [class.clean]="room.airQuality === 'Zrak je čist'"
+       [class.warn]="room.airQuality === 'Zrak nije čist'">
+    <span class="tile">
+      <i class="icon Wind"></i>
+    </span>
+    <div>
+      <h2>Kvalitet zraka</h2>
+      <div class="big"
+           [class.uncertain]="room.airQuality === 'Bez očitanja'">
+        {{ room.airQuality }}
+      </div>
+    </div>
+  </div>
+
 </div>
 
 @if (session.demo) {

@@ -543,3 +543,37 @@ h2 + .link {
     font-size: 14px;
   }
 }
+
+/* Raspored četiri senzora */
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Kvalitet zraka - neutralno stanje */
+.air .tile {
+  background: #f1f0f6;
+  color: #756d8b;
+}
+
+/* Zrak je čist */
+.air.clean .tile {
+  background: #ddf6ef;
+  color: #138772;
+}
+
+/* Zrak nije čist */
+.air.warn .tile {
+  background: #ffebe2;
+  color: #c95728;
+}
+
+.air.warn .big {
+  color: #c95728;
+}
+
+/* Mobilni prikaz */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
