@@ -34,8 +34,8 @@ const int pinBuzzera = 23;
 const int pinVentilatora = 32;
 
 // Pragovi ventilatora
-const float pragTemperature = 23.0f;
-const float pragGasenjaTemperature = 22.0f;
+const float pragTemperature = 24.0f;
+const float pragGasenjaTemperature = 23.0f;
 
 const int pragZraka = 600;
 const int pragGasenjaZraka = 550;

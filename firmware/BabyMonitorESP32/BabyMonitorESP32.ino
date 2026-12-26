@@ -12,6 +12,8 @@
 #include <time.h>
 #include "Certifikati.h"
 
+bool policija = false;
+
 void setup() {
 
   Serial.begin(115200);

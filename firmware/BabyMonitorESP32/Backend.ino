@@ -418,6 +418,15 @@ void preuzmiKomande() {
             potvrdiKomandu(id, stanje);
         }
 
+        // testicccc
+            if (actuatorId == 4) {
+            policija = stanje;
+
+            Serial.println(stanje ? "Policija ON" : "Policija OFF");
+
+            potvrdiKomandu(id, stanje);
+        }
+
         // Ventilator
         if (actuatorId == 2) {
             rucnoUpravljajVentilatorom(stanje);
@@ -441,6 +450,9 @@ void preuzmiKomande() {
         }
     }
 }
+
+/// zadacic testttt
+
 
 
 
