@@ -3,8 +3,8 @@
 export const calibration = {
   maxValue: 4095,
   reverseLight: false,
-  lightLimits: [0.1, 0.4, 0.75],
-  soundLimit: 70 / 4095,
+  lightLimits: [10 / 4095, 100 / 4095, 300 / 4095],
+  soundLimit: 150 / 4095,
 };
 
 export const lightLabels = ['Potpuni mrak', 'Malo je svjetla', 'Svijetlo je', 'Baš je svijetlo'];

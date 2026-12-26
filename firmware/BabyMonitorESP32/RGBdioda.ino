@@ -46,6 +46,6 @@ void upravljajRGB(float lux) {
 
     float faktor = 1.0f - lux / rgbPragSvjetlosti;
     faktor = constrain(faktor, 0.0f, 1.0f);
-    int intenzitet = faktor * rgbMaksIntenzitet;
-    postaviRGB(intenzitet, intenzitet / 2, intenzitet / 10);
+    int intenzitet = faktor * faktor * rgbMaksIntenzitet;
+    postaviRGB(intenzitet, intenzitet * 3 / 4, intenzitet / 3);
 }

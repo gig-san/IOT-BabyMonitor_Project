@@ -1,5 +1,6 @@
 int ocitajZrak() {
-    int zrak = analogRead(pinZraka);
+    int zrak = sigurnoOcitajADC(pinZraka);
+
     Serial.print("Signal senzora zraka: ");
     Serial.println(zrak);
 

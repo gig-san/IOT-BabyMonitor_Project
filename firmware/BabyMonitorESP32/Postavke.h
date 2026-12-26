@@ -34,18 +34,18 @@ const int pinBuzzera = 23;
 const int pinVentilatora = 32;
 
 // Pragovi ventilatora
-const float pragTemperature = 28.0f;
-const float pragGasenjaTemperature = 27.0f;
+const float pragTemperature = 23.0f;
+const float pragGasenjaTemperature = 22.0f;
 
-const int pragZraka = 450;
-const int pragGasenjaZraka = 400;
+const int pragZraka = 600;
+const int pragGasenjaZraka = 550;
 
 
 const unsigned long intervalMjerenjaMs = 2000;
 const unsigned long intervalSlanjaZvuka = 1000;
 
-const float rgbPragSvjetlosti = 500.0f;
-const int rgbMaksIntenzitet = 100;
+const float rgbPragSvjetlosti = 300.0f;
+const int rgbMaksIntenzitet = 255;
 
 const char* apiUrl="https://iot-babymonitor-production.up.railway.app/api";
 

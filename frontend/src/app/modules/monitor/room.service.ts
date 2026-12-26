@@ -212,9 +212,9 @@ export class RoomService {
 
           if (air?.value == null) {
             this.airQuality = 'Bez očitanja';
-          } else if (air.value > 250) {
+          } else if (air.value > 600) {
             this.airQuality = 'Zrak nije čist';
-          } else if (air.value < 200) {
+          } else if (air.value < 550) {
             this.airQuality = 'Zrak je čist';
           } else if (this.airQuality === 'Bez očitanja') {
             this.airQuality = 'Na granici';

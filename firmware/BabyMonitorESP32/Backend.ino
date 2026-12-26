@@ -278,7 +278,6 @@ void posaljiZvuk()
     int zvuk = ocitajZvuk();
     int dogadjaj = preuzmiDugiZvuk();
 
-    // Ako se buka već završila, zadrži stvarnu amplitudu zapamćenog događaja.
     if (dogadjaj > zvuk)
         zvuk = dogadjaj;
 
@@ -286,6 +285,9 @@ void posaljiZvuk()
         return;
 
     bool uspjeh = posaljiZvucnoOcitanje(zvuk, dogadjaj >= 0);
+
+    zvukPoslan = uspjeh;
+
     if (!uspjeh && dogadjaj >= 0)
         zapamtiDugiZvuk(dogadjaj);
 }

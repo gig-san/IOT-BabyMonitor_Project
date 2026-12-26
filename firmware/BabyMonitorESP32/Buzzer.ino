@@ -25,10 +25,11 @@ const unsigned long ritamBuzzera[] = {
     120, 150, 120, 150, 260, 1200
 };
 
-const int pragZvuka = 35;
+const int pragZvuka = 150;
 const unsigned long trajanjeBuke = 2000;
 const unsigned long dozvoljenaPauzaMs = 350;
 const unsigned long prioritetRucneKomandeMs = 60000;
+const unsigned long trajanjeTisineZaGasenje = 3000;
 
 portMUX_TYPE bravaBuzzera = portMUX_INITIALIZER_UNLOCKED;
 
@@ -194,10 +195,12 @@ void obradiUzorakZvuka(int zvuk) {
 
         if (sada - pocetakTisine >= dozvoljenaPauzaMs) {
             prijavljenDugiZvuk = false;
-
-            if (!rucno)
-                aktivan = false;
         }
+
+        if (!rucno &&
+         sada - pocetakTisine >= trajanjeTisineZaGasenje) {
+         aktivan = false;
+            }
     }
 
     buzzerAktivan.store(aktivan);
